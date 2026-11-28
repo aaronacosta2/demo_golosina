@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff6fb5">
+  <title>Golosinas Express — Catálogo online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rosa: #ff6fb5;
+      --rosa-claro: #ffc1dd;
+      --amarillo: #ffd43b;
+      --celeste: #4dd4ff;
+      --verde: #51e0a0;
+      --violeta: #b388ff;
+      --fondo: #fff5fa;
+      --panel: #ffffff;
+      --texto: #2a1a33;
+      --suave: #6b5a7a;
+      --borde: #ffd0e6;
+      --sombra: 0 8px 24px rgba(255, 111, 181, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 10% 0%, #ffe3f0 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, #e3f7ff 0%, transparent 40%),
+        var(--fondo);
+      font: 1rem/1.5 "Nunito", system-ui, sans-serif;
+    }
+
+    h1, h2, h3 { font-family: "Fredoka", "Nunito", system-ui, sans-serif; line-height: 1.1; margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    :focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 20px;
+      padding: 12px clamp(16px, 5vw, 60px);
+      background: #ffffffcc; backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--borde);
+    }
+    .logo { font: 700 1.6rem "Fredoka", sans-serif; color: var(--rosa); display: flex; align-items: center; gap: 6px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; font-weight: 700; }
+    .nav-links a { padding: 6px 0; color: var(--suave); }
+    .nav-links a:hover { color: var(--rosa); }
+    .cart-btn {
+      position: relative; border: 0; border-radius: 999px;
+      padding: 8px 16px; background: var(--rosa); color: #fff; font-weight: 800;
+      box-shadow: var(--sombra);
+    }
+    .cart-btn:hover { background: #ff4fa0; }
+    .cart-badge {
+      position: absolute; top: -6px; right: -6px;
+      min-width: 22px; height: 22px; padding: 0 6px;
+      border-radius: 999px; background: var(--amarillo); color: #5a4300;
+      font-size: .75rem; font-weight: 800; display: grid; place-items: center;
+      border: 2px solid #fff;
+    }
+
+    section { max-width: 1180px; margin: auto; padding: 48px 20px; scroll-margin-top: 90px; }
+
+    /* HERO */
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 1fr; align-items: center;
+      gap: clamp(24px, 5vw, 60px); padding-top: 28px;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); color: var(--texto); }
+    .hero h1 span { color: var(--rosa); }
+    .hero p { color: var(--suave); font-size: 1.15rem; max-width: 42ch; }
+    .hero-card {
+      background: linear-gradient(135deg, #ffe0ef, #fff3c4, #e0f7ff);
+      border-radius: 32px; padding: 32px; text-align: center;
+      box-shadow: var(--sombra); position: relative; overflow: hidden;
+    }
+    .hero-card .big { font-size: 6rem; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.12)); }
+    .hero-card .tag { display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--rosa); font-weight: 800; font-size: .9rem; }
+    .hero-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn {
+      min-height: 46px; padding: 10px 22px; border: 0; border-radius: 999px;
+      font-weight: 800; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-principal { background: var(--rosa); color: #fff; box-shadow: var(--sombra); }
+    .btn-principal:hover { background: #ff4fa0; }
+    .btn-secundario { background: #fff; color: var(--rosa); border: 2px solid var(--rosa); }
+
+    /* CATEGORÍAS */
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 24px; }
+    .filtro {
+      border: 2px solid var(--borde); background: #fff; color: var(--suave);
+      border-radius: 999px; padding: 8px 18px; font-weight: 700; transition: all .15s;
+    }
+    .filtro:hover { border-color: var(--rosa); color: var(--rosa); }
+    .filtro.activo { background: var(--rosa); color: #fff; border-color: var(--rosa); }
+
+    /* PRODUCTOS */
+    .productos-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .producto {
+      background: var(--panel); border: 2px solid var(--borde); border-radius: 22px;
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+      transition: transform .18s, box-shadow .18s; position: relative; overflow: hidden;
+    }
+    .producto:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+    .producto .emoji { font-size: 3.2rem; line-height: 1; }
+    .producto h3 { font-size: 1.15rem; color: var(--texto); }
+    .producto .desc { color: var(--suave); font-size: .85rem; flex: 1; }
+    .producto .precio { font-family: "Fredoka", sans-serif; font-size: 1.5rem; color: var(--rosa); font-weight: 700; }
+    .producto .add {
+      border: 0; border-radius: 999px; padding: 9px 14px; background: var(--amarillo);
+      color: #5a4300; font-weight: 800; transition: background .15s;
+    }
+    .producto .add:hover { background: #ffca00; }
+    .badge-cat {
+      position: absolute; top: 12px; right: 12px; font-size: .7rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--suave);
+      border: 1px solid var(--borde);
+    }
+
+    /* PROMOS */
+    .promos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .promo {
+      border-radius: 24px; padding: 22px; color: #fff; position: relative; overflow: hidden;
+      box-shadow: var(--sombra);
+    }
+    .promo h3 { font-size: 1.4rem; margin-bottom: 6px; }
+    .promo p { margin: 0 0 10px; opacity: .95; }
+    .promo .precio { font-family: "Fredoka", sans-serif; font-size: 2rem; font-weight: 700; }
+    .promo .items { font-size: .85rem; opacity: .9; margin-bottom: 12px; }
+    .promo button { border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 800; background: #fff; color: #333; }
+    .promo-1 { background: linear-gradient(135deg, #ff6fb5, #ff9a5a); }
+    .promo-2 { background: linear-gradient(135deg, #4dd4ff, #b388ff); }
+    .promo-3 { background: linear-gradient(135deg, #51e0a0, #ffd43b); color: #2a3a2a; }
+    .promo-3 button { color: #2a3a2a; }
+
+    /* CARRITO DRAWER */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(42,26,51,.45); z-index: 80;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 92vw);
+      background: #fff; z-index: 90; transform: translateX(100%);
+      transition: transform .25s ease; display: flex; flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0,0,0,.15);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-head { padding: 18px 20px; border-bottom: 2px solid var(--borde); display: flex; justify-content: space-between; align-items: center; }
+    .cart-head h2 { color: var(--rosa); }
+    .cart-close { border: 0; background: transparent; font-size: 1.6rem; color: var(--suave); }
+    .cart-body { flex: 1; overflow: auto; padding: 16px 20px; }
+    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+    .cart-item .nombre { font-weight: 700; }
+    .cart-item .precio { color: var(--rosa); font-weight: 800; }
+    .qty { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .qty button { border: 1px solid var(--borde); background: #fff; border-radius: 8px; width: 28px; height: 28px; padding: 0; font-weight: 800; color: var(--rosa); }
+    .qty span { min-width: 20px; text-align: center; font-weight: 800; }
+    .cart-empty { text-align: center; color: var(--suave); padding: 40px 0; }
+    .cart-foot { padding: 16px 20px; border-top: 2px solid var(--borde); background: #fff9fc; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; color: var(--texto); }
+    .cart-total span:last-child { color: var(--rosa); }
+    .cart-form { display: grid; gap: 8px; margin-bottom: 12px; }
+    .cart-form input, .cart-form textarea {
+      width: 100%; padding: 10px 12px; border: 2px solid var(--borde); border-radius: 12px;
+      font: inherit; color: var(--texto);
+    }
+    .cart-form input:focus, .cart-form textarea:focus { outline: none; border-color: var(--rosa); }
+    .btn-whatsapp { width: 100%; background: #25D366; color: #fff; box-shadow: 0 6px 16px rgba(37,211,102,.35); }
+    .btn-whatsapp:hover { background: #1ebe5a; }
+    .btn-vaciar { width: 100%; margin-top: 8px; background: transparent; color: var(--suave); border: 2px solid var(--borde); }
+
+    /* CONTACTO */
+    .contacto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .contacto-card { background: #fff; border: 2px solid var(--borde); border-radius: 22px; padding: 22px; }
+    .contacto-card h3 { color: var(--rosa); margin-bottom: 8px; }
+    .contacto-card p { margin: 4px 0; color: var(--suave); }
+    .contacto-card a { color: var(--rosa); font-weight: 800; }
+
+    /* FOOTER */
+    footer { padding: 28px 20px; text-align: center; color: var(--suave); }
+    footer a { color: var(--rosa); font-weight: 700; }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #2a1a33; color: #fff; padding: 12px 20px; border-radius: 999px;
+      font-weight: 700; opacity: 0; transition: opacity .2s, transform .2s; z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* CONFETTI */
+    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 95; overflow: hidden; }
+    .confetti span { position: absolute; top: -20px; font-size: 1.4rem; animation: fall 2.6s linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-card .big { font-size: 4.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Navegación principal">
+    <a class="logo" href="#inicio">🍬 Golosinas Express</a>
+    <div class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#promos">Promos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button class="cart-btn" id="cartToggle" aria-label="Abrir carrito">
+      🛒 Carrito <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <p class="eyebrow" style="color:var(--rosa);text-transform:uppercase;font-weight:800;letter-spacing:.15em;font-size:.85rem;">Catálogo online</p>
+        <h1>¡Tus golosinas <span>favoritas</span> en un click! 🍭</h1>
+        <p>Elegí lo que querés, armá tu pedido y envialo por WhatsApp. Nosotros confirmamos stock y coordinamos el retiro en el local.</p>
+        <div class="hero-acciones">
+          <a class="btn btn-principal" href="#catalogo">Ver catálogo ↓</a>
+          <a class="btn btn-secundario" href="#promos">Ver promos ✨</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="big">🍬🍫🍭</div>
+        <div class="tag">Pedidos por WhatsApp · Retiro en local</div>
+      </div>
+    </section>
+
+    <section id="como-pedir">
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">¿Cómo pedir? 📲</h2>
+      <p style="color:var(--suave);margin:0 0 18px;">En 3 simples pasos tenés tu pedido listo.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+        <div class="contacto-card" style="text-align:center;">
+          <div style="font-size:2.6rem;">🛒</div>
+          <h3>1. Elegí</h3>
+          <p>Agregá productos y promos al carrito desde el catálogo.</p>
+        </div>
+        <div class="contacto-card" style="text-align:center;">
+          <div style="font-size:2.6rem;">📲</div>
+          <h3>2. Enviá</h3>
+          <p>Tocá "Enviar pedido por WhatsApp" y mandanos el mensaje armado.</p>
+        </div>
+        <div class="contacto-card" style="text-align:center;">
+          <div style="font-size:2.6rem;">🏪</div>
+          <h3>3. Retirá</h3>
+          <p>Confirmamos stock y coordinamos el retiro en el local.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">Catálogo 🛍️</h2>
+      <p style="color:var(--suave);margin:0 0 18px;">Tocá "+" para agregar al carrito. Filtrá por categoría.</p>
+      <div class="filtros" id="filtros"></div>
+      <div class="productos-grid" id="productos"></div>
+    </section>
+
+    <section id="promos">
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">Promos del día 🔥</h2>
+      <p style="color:var(--suave);margin:0 0 18px;">Combos armados con descuento. Agregalos con un click.</p>
+      <div class="promos-grid" id="promosGrid"></div>
+    </section>
+
+    <section id="contacto">
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">Contacto y horarios 📍</h2>
+      <div class="contacto-grid">
+        <div class="contacto-card">
+          <h3>📍 Dónde estamos</h3>
+          <p>Calle Falsa 123, Local 4</p>
+          <p>Barrio Centro, Tu Ciudad</p>
+          <p><a href="https://maps.google.com/?q=Calle+Falsa+123" target="_blank" rel="noopener">Abrir en Google Maps →</a></p>
+        </div>
+        <div class="contacto-card">
+          <h3>🕐 Horarios</h3>
+          <p>Lunes a Sábado: 9:00 a 21:00</p>
+          <p>Domingos: 10:00 a 18:00</p>
+          <p>Feriados: consultá por WhatsApp</p>
+        </div>
+        <div class="contacto-card">
+          <h3>📲 Pedidos</h3>
+          <p>WhatsApp: <a id="waLink" href="#" target="_blank" rel="noopener">+54 9 11 0000-0000</a></p>
+          <p>Respondemos en minutos por WhatsApp.</p>
+          <p>Instagram: <a href="https://instagram.com/golosinas.express" target="_blank" rel="noopener">@golosinas.express</a></p>
+          <p>Confirmamos stock y coordinamos retiro.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"
+     style="position:fixed;bottom:20px;right:20px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 8px 20px rgba(37,211,102,.45);text-decoration:none;">📲</a>
+
+  <footer>
+    © <span id="anio"></span> Golosinas Express · Desarrollado por <a href="https://catalogo-acosta-web.onrender.com" target="_blank" rel="noopener">Acosta Web</a>
+  </footer>
+
+  <!-- CARRITO -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="cart-head">
+      <h2>🛒 Tu pedido</h2>
+      <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot">
+      <div class="cart-form">
+        <input id="clienteNombre" type="text" placeholder="Tu nombre (opcional)" autocomplete="name">
+        <textarea id="clienteNota" rows="2" placeholder="Nota (ej: sin azúcar, para regalo...)"></textarea>
+      </div>
+      <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn-whatsapp" id="btnEnviar">📲 Enviar pedido por WhatsApp</button>
+      <button class="btn btn-vaciar" id="btnVaciar">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    // ===== CONFIGURACIÓN =====
+    // Reemplazá este número por el WhatsApp del negocio (código de país sin + ni espacios)
+    const WHATSAPP_NUMBER = "5493541620247";
+    const MONEDA = "$";
+
+    // ===== PRODUCTOS =====
+    // Para usar foto real en un producto, agregá la propiedad img: "carpeta/foto.jpg"
+    // (dejá el emoji como respaldo; si hay img, se muestra la foto)
+    const productos = [
+      // Caramelos
+      { id: 'car-1', nombre: 'Caramelos Surtidos', cat: 'Caramelos', precio: 800, emoji: '🍬', desc: 'Bolsa 100g surtidos.' },
+      { id: 'car-2', nombre: 'Caramelos Masticables', cat: 'Caramelos', precio: 950, emoji: '🍭', desc: 'Frutales, bolsa 150g.' },
+      { id: 'car-3', nombre: 'Chupetines', cat: 'Caramelos', precio: 300, emoji: '🍭', desc: 'Unidad, varios sabores.' },
+      { id: 'car-4', nombre: 'Gomitas Ositos', cat: 'Caramelos', precio: 1200, emoji: '🐻', desc: 'Bolsa 200g.' },
+      { id: 'car-5', nombre: 'Caramelos de Menta', cat: 'Caramelos', precio: 700, emoji: '🌿', desc: 'Bolsa 100g.' },
+      // Chocolates
+      { id: 'cho-1', nombre: 'Chocolate con Leche', cat: 'Chocolates', precio: 1500, emoji: '🍫', desc: 'Tableta 100g.' },
+      { id: 'cho-2', nombre: 'Chocolate Amargo 70%', cat: 'Chocolates', precio: 1800, emoji: '🍫', desc: 'Tableta 100g.' },
+      { id: 'cho-3', nombre: 'Bombones Surtidos', cat: 'Chocolates', precio: 2200, emoji: '🍫', desc: 'Caja 12 unidades.' },
+      { id: 'cho-4', nombre: 'Alfajor de Chocolate', cat: 'Chocolates', precio: 900, emoji: '🍫', desc: 'Unidad.' },
+      { id: 'cho-5', nombre: 'Chocolate Blanco', cat: 'Chocolates', precio: 1600, emoji: '🍫', desc: 'Tableta 100g.' },
+      // Galletitas
+      { id: 'gal-1', nombre: 'Galletitas de Chocolate', cat: 'Galletitas', precio: 1100, emoji: '🍪', desc: 'Pack x6.' },
+      { id: 'gal-2', nombre: 'Oreos', cat: 'Galletitas', precio: 1300, emoji: '🍪', desc: 'Pack familiar.' },
+      { id: 'gal-3', nombre: 'Galletitas de Vainilla', cat: 'Galletitas', precio: 1000, emoji: '🍪', desc: 'Pack x10.' },
+      { id: 'gal-4', nombre: 'Cookies con Chips', cat: 'Galletitas', precio: 1400, emoji: '🍪', desc: 'Pack x4.' },
+      // Bebidas
+      { id: 'beb-1', nombre: 'Gaseosa Cola 500ml', cat: 'Bebidas', precio: 1200, emoji: '🥤', desc: 'Botella personal.' },
+      { id: 'beb-2', nombre: 'Jugo de Naranja', cat: 'Bebidas', precio: 900, emoji: '🧃', desc: 'Caja 200ml.' },
+      { id: 'beb-3', nombre: 'Agua Mineral 500ml', cat: 'Bebidas', precio: 700, emoji: '💧', desc: 'Botella.' },
+      { id: 'beb-4', nombre: 'Energizante', cat: 'Bebidas', precio: 1600, emoji: '⚡', desc: 'Lata 250ml.' },
+      // Snacks
+      { id: 'sna-1', nombre: 'Papas Fritas', cat: 'Snacks', precio: 1300, emoji: '🍟', desc: 'Bolsa 100g.' },
+      { id: 'sna-2', nombre: 'Maní Salado', cat: 'Snacks', precio: 900, emoji: '🥜', desc: 'Bolsa 150g.' },
+      { id: 'sna-3', nombre: 'Palitos Salados', cat: 'Snacks', precio: 850, emoji: '🥨', desc: 'Bolsa 120g.' },
+      { id: 'sna-4', nombre: 'Popcorn Dulce', cat: 'Snacks', precio: 1100, emoji: '🍿', desc: 'Bolsa 80g.' },
+    ];
+
+    const promos = [
+      { id: 'promo-1', titulo: 'Combo Cumple 🎉', desc: 'Perfecto para festejar', items: '1 Chocolate + 1 Gaseosa + 1 Pack galletitas + 1 Bolsa caramelos', precio: 3800, clase: 'promo-1', emoji: '🎁' },
+      { id: 'promo-2', titulo: 'Combo Estudio 📚', desc: 'Energía para estudiar', items: '2 Chocolates + 1 Energizante + 1 Bolsa maní', precio: 4200, clase: 'promo-2', emoji: '⚡' },
+      { id: 'promo-3', titulo: 'Combo Película 🎬', desc: 'Para ver una peli', items: '1 Popcorn + 2 Gaseosas + 1 Bolsa gomitas', precio: 3500, clase: 'promo-3', emoji: '🍿' },
+    ];
+
+    const categorias = ['Todos', ...Array.from(new Set(productos.map(p => p.cat)))];
+
+    // ===== ESTADO =====
+    const carrito = {}; // id -> cantidad
+    let filtroActual = 'Todos';
+
+    const porId = (id) => document.getElementById(id);
+
+    // ===== RENDER FILTROS =====
+    function renderFiltros() {
+      const cont = porId('filtros');
+      cont.innerHTML = '';
+      categorias.forEach(cat => {
+        const b = document.createElement('button');
+        b.className = 'filtro' + (cat === filtroActual ? ' activo' : '');
+        b.textContent = cat;
+        b.addEventListener('click', () => { filtroActual = cat; renderFiltros(); renderProductos(); });
+        cont.appendChild(b);
+      });
+    }
+
+    // ===== RENDER PRODUCTOS =====
+    function renderProductos() {
+      const cont = porId('productos');
+      cont.innerHTML = '';
+      const lista = filtroActual === 'Todos' ? productos : productos.filter(p => p.cat === filtroActual);
+      lista.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'producto';
+        const imgSrc = p.img || ('productos/' + p.id + '.jpg');
+        const media = `<img src="${imgSrc}" alt="${p.nombre}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=emoji aria-hidden=true>${p.emoji}</div>')">`;
+        card.innerHTML = `
+          <span class="badge-cat">${p.cat}</span>
+          ${media}
+          <h3>${p.nombre}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="precio">${MONEDA}${p.precio.toLocaleString('es-AR')}</div>
+          <button class="add" data-id="${p.id}" aria-label="Agregar ${p.nombre}">+ Agregar</button>
+        `;
+        card.querySelector('.add').addEventListener('click', () => agregar(p.id));
+        cont.appendChild(card);
+      });
+    }
+
+    // ===== RENDER PROMOS =====
+    function renderPromos() {
+      const cont = porId('promosGrid');
+      cont.innerHTML = '';
+      promos.forEach(pr => {
+        const card = document.createElement('article');
+        card.className = 'promo ' + pr.clase;
+        card.innerHTML = `
+          <div style="font-size:2.4rem;margin-bottom:6px;">${pr.emoji}</div>
+          <h3>${pr.titulo}</h3>
+          <p>${pr.desc}</p>
+          <div class="items">${pr.items}</div>
+          <div class="precio">${MONEDA}${pr.precio.toLocaleString('es-AR')}</div>
+          <button data-id="${pr.id}" style="margin-top:10px;">+ Agregar combo</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => agregarPromo(pr.id));
+        cont.appendChild(card);
+      });
+    }
+
+    // ===== CARRITO LOGIC =====
+    function agregar(id) {
+      carrito[id] = (carrito[id] || 0) + 1;
+      actualizarCarrito();
+      toast('Agregado al carrito 🛒');
+    }
+    function agregarPromo(id) {
+      const pr = promos.find(x => x.id === id);
+      // crear id único de promo en carrito
+      const key = 'promo:' + id;
+      carrito[key] = (carrito[key] || 0) + 1;
+      // guardar nombre/precio en un map auxiliar
+      promoItems[key] = pr;
+      actualizarCarrito();
+      toast('Promo agregada 🎉');
+      confettiBurst();
+    }
+    const promoItems = {};
+
+    function cambiarCantidad(key, delta) {
+      if (!carrito[key]) return;
+      carrito[key] += delta;
+      if (carrito[key] <= 0) delete carrito[key];
+      actualizarCarrito();
+    }
+
+    function vaciar() {
+      Object.keys(carrito).forEach(k => delete carrito[k]);
+      actualizarCarrito();
+      toast('Carrito vaciado');
+    }
+
+    function totalCarrito() {
+      let total = 0;
+      Object.entries(carrito).forEach(([key, qty]) => {
+        if (key.startsWith('promo:')) {
+          total += promoItems[key].precio * qty;
+        } else {
+          const p = productos.find(x => x.id === key);
+          if (p) total += p.precio * qty;
+        }
+      });
+      return total;
+    }
+
+    function cantidadTotal() {
+      return Object.values(carrito).reduce((a, b) => a + b, 0);
+    }
+
+    function nombreItem(key) {
+      if (key.startsWith('promo:')) return promoItems[key].titulo;
+      const p = productos.find(x => x.id === key);
+      return p ? p.nombre : key;
+    }
+
+    function actualizarCarrito() {
+      porId('cartBadge').textContent = cantidadTotal();
+      renderCartBody();
+      porId('cartTotal').textContent = MONEDA + totalCarrito().toLocaleString('es-AR');
+    }
+
+    function renderCartBody() {
+      const cont = porId('cartBody');
+      const keys = Object.keys(carrito);
+      if (!keys.length) {
+        cont.innerHTML = '<div class="cart-empty">Tu carrito está vacío 🛒<br><small>Agregá productos del catálogo.</small></div>';
+        return;
+      }
+      cont.innerHTML = '';
+      keys.forEach(key => {
+        const qty = carrito[key];
+        const precio = key.startsWith('promo:') ? promoItems[key].precio : productos.find(x => x.id === key).precio;
+        const item = document.createElement('div');
+        item.className = 'cart-item';
+        item.innerHTML = `
+          <div>
+            <div class="nombre">${nombreItem(key)}</div>
+            <div class="precio">${MONEDA}${(precio * qty).toLocaleString('es-AR')}</div>
+            <div class="qty">
+              <button data-act="menos">−</button>
+              <span>${qty}</span>
+              <button data-act="mas">+</button>
+            </div>
+          </div>
+          <div></div>
+        `;
+        item.querySelector('[data-act="menos"]').addEventListener('click', () => cambiarCantidad(key, -1));
+        item.querySelector('[data-act="mas"]').addEventListener('click', () => cambiarCantidad(key, 1));
+        cont.appendChild(item);
+      });
+    }
+
+    // ===== ENVIAR POR WHATSAPP =====
+    function enviarPedido() {
+      const keys = Object.keys(carrito);
+      if (!keys.length) { toast('El carrito está vacío'); return; }
+      const nombre = porId('clienteNombre').value.trim();
+      const nota = porId('clienteNota').value.trim();
+
+      let msg = '¡Hola! Quiero hacer un pedido en Golosinas Express 🍬\n\n';
+      if (nombre) msg += `Nombre: ${nombre}\n`;
+      msg += 'Pedido:\n';
+      keys.forEach(key => {
+        const qty = carrito[key];
+        const precio = key.startsWith('promo:') ? promoItems[key].precio : productos.find(x => x.id === key).precio;
+        msg += `• ${qty}x ${nombreItem(key)} — ${MONEDA}${(precio * qty).toLocaleString('es-AR')}\n`;
+      });
+      msg += `\nTotal: ${MONEDA}${totalCarrito().toLocaleString('es-AR')}\n`;
+      if (nota) msg += `Nota: ${nota}\n`;
+      msg += '\n¿Tienen stock? Coordinamos retiro. ¡Gracias!';
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    // ===== UI HELPERS =====
+    function abrirCarrito() { porId('cartOverlay').classList.add('open'); porId('cartDrawer').classList.add('open'); }
+    function cerrarCarrito() { porId('cartOverlay').classList.remove('open'); porId('cartDrawer').classList.remove('open'); }
+
+    let toastTimer;
+    function toast(texto) {
+      const t = porId('toast');
+      t.textContent = texto;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function confettiBurst() {
+      const cont = porId('confetti');
+      const emojis = ['🍬','🍫','🍭','🎉','✨','🍿'];
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement('span');
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.animationDelay = (Math.random() * 0.4) + 's';
+        cont.appendChild(s);
+        setTimeout(() => s.remove(), 2800);
+      }
+    }
+
+    // ===== INIT =====
+    porId('cartToggle').addEventListener('click', abrirCarrito);
+    porId('cartClose').addEventListener('click', cerrarCarrito);
+    porId('cartOverlay').addEventListener('click', cerrarCarrito);
+    porId('btnEnviar').addEventListener('click', enviarPedido);
+    porId('btnVaciar').addEventListener('click', vaciar);
+
+    // WhatsApp links
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
+    const wa = porId('waLink');
+    wa.href = waUrl;
+    wa.textContent = '+54 9 ' + WHATSAPP_NUMBER.slice(3).replace(/(\d{4})(\d{6})/, '$1 $2');
+    const waFloat = porId('waFloat');
+    if (waFloat) waFloat.href = waUrl;
+
+    porId('anio').textContent = new Date().getFullYear();
+
+    renderFiltros();
+    renderProductos();
+    renderPromos();
+    actualizarCarrito();
+  </script>
+</body>
+</html>

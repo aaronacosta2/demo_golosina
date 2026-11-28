@@ -1,0 +1,1 @@
+﻿Carpeta para fotos de productos. Nombrá cada archivo igual al id del producto (ej: car-1.jpg).
