@@ -6,7 +6,7 @@ create table if not exists productos (
   cat text not null,
   precio integer not null,
   emoji text,
-  desc text,
+  "desc" text,
   stock integer not null default 0,
   img text
 );
@@ -25,7 +25,7 @@ alter table productos disable row level security;
 alter table pedidos disable row level security;
 
 -- Datos iniciales (stock de ejemplo)
-insert into productos (id,nombre,cat,precio,emoji,desc,stock,img) values
+insert into productos (id,nombre,cat,precio,emoji,"desc",stock,img) values
 ('car-1','Caramelos Surtidos','Caramelos',800,'🍬','Bolsa 100g surtidos.',50,null),
 ('car-2','Caramelos Masticables','Caramelos',950,'🍭','Frutales, bolsa 150g.',40,null),
 ('car-3','Chupetines','Caramelos',300,'🍭','Unidad, varios sabores.',100,null),
