@@ -325,30 +325,7 @@
     const WHATSAPP_NUMBER = "5493541620247";
     const MONEDA = "$";
 
-    const productos = [
-      { id: 'car-1', nombre: 'Caramelos Surtidos', cat: 'Caramelos', precio: 800, emoji: '🍬', desc: 'Bolsa 100g surtidos.', stock: 20 },
-      { id: 'car-2', nombre: 'Caramelos Masticables', cat: 'Caramelos', precio: 950, emoji: '🍭', desc: 'Frutales, bolsa 150g.', stock: 20 },
-      { id: 'car-3', nombre: 'Chupetines', cat: 'Caramelos', precio: 300, emoji: '🍭', desc: 'Unidad, varios sabores.', stock: 20 },
-      { id: 'car-4', nombre: 'Gomitas Ositos', cat: 'Caramelos', precio: 1200, emoji: '🐻', desc: 'Bolsa 200g.', stock: 0 },
-      { id: 'car-5', nombre: 'Caramelos de Menta', cat: 'Caramelos', precio: 700, emoji: '🌿', desc: 'Bolsa 100g.', stock: 20 },
-      { id: 'cho-1', nombre: 'Chocolate con Leche', cat: 'Chocolates', precio: 1500, emoji: '🍫', desc: 'Tableta 100g.', stock: 20 },
-      { id: 'cho-2', nombre: 'Chocolate Amargo 70%', cat: 'Chocolates', precio: 1800, emoji: '🍫', desc: 'Tableta 100g.', stock: 20 },
-      { id: 'cho-3', nombre: 'Bombones Surtidos', cat: 'Chocolates', precio: 2200, emoji: '🍫', desc: 'Caja 12 unidades.', stock: 0 },
-      { id: 'cho-4', nombre: 'Alfajor de Chocolate', cat: 'Chocolates', precio: 900, emoji: '🍫', desc: 'Unidad.', stock: 20 },
-      { id: 'cho-5', nombre: 'Chocolate Blanco', cat: 'Chocolates', precio: 1600, emoji: '🍫', desc: 'Tableta 100g.', stock: 20 },
-      { id: 'gal-1', nombre: 'Galletitas de Chocolate', cat: 'Galletitas', precio: 1100, emoji: '🍪', desc: 'Pack x6.', stock: 20 },
-      { id: 'gal-2', nombre: 'Oreos', cat: 'Galletitas', precio: 1300, emoji: '🍪', desc: 'Pack familiar.', stock: 20 },
-      { id: 'gal-3', nombre: 'Galletitas de Vainilla', cat: 'Galletitas', precio: 1000, emoji: '🍪', desc: 'Pack x10.', stock: 0 },
-      { id: 'gal-4', nombre: 'Cookies con Chips', cat: 'Galletitas', precio: 1400, emoji: '🍪', desc: 'Pack x4.', stock: 20 },
-      { id: 'beb-1', nombre: 'Gaseosa Cola 500ml', cat: 'Bebidas', precio: 1200, emoji: '🥤', desc: 'Botella personal.', stock: 20 },
-      { id: 'beb-2', nombre: 'Jugo de Naranja', cat: 'Bebidas', precio: 900, emoji: '🧃', desc: 'Caja 200ml.', stock: 20 },
-      { id: 'beb-3', nombre: 'Agua Mineral 500ml', cat: 'Bebidas', precio: 700, emoji: '💧', desc: 'Botella.', stock: 20 },
-      { id: 'beb-4', nombre: 'Energizante', cat: 'Bebidas', precio: 1600, emoji: '⚡', desc: 'Lata 250ml.', stock: 0 },
-      { id: 'sna-1', nombre: 'Papas Fritas', cat: 'Snacks', precio: 1300, emoji: '🍟', desc: 'Bolsa 100g.', stock: 20 },
-      { id: 'sna-2', nombre: 'Maní Salado', cat: 'Snacks', precio: 900, emoji: '🥜', desc: 'Bolsa 150g.', stock: 20 },
-      { id: 'sna-3', nombre: 'Palitos Salados', cat: 'Snacks', precio: 850, emoji: '🥨', desc: 'Bolsa 120g.', stock: 20 },
-      { id: 'sna-4', nombre: 'Popcorn Dulce', cat: 'Snacks', precio: 1100, emoji: '🍿', desc: 'Bolsa 80g.', stock: 20 },
-    ];
+    let productos = [];
 
     const destacados = ['car-1', 'cho-1', 'gal-2', 'beb-1'];
 
@@ -358,13 +335,26 @@
       { id: 'promo-3', titulo: 'Combo Película 🎬', desc: 'Para ver una peli', items: '1 Popcorn + 2 Gaseosas + 1 Bolsa gomitas', precio: 3500, clase: 'promo-3', emoji: '🍿' },
     ];
 
-    const categorias = ['Todos', ...Array.from(new Set(productos.map(p => p.cat)))];
+    let categorias = ['Todos'];
 
     const carrito = {};
     const promoItems = {};
     let filtroActual = 'Todos';
 
     const porId = (id) => document.getElementById(id);
+
+    async function cargarProductos() {
+      try {
+        const r = await fetch('/api/productos');
+        productos = await r.json();
+      } catch (e) { productos = []; }
+      const cats = ['Todos', ...Array.from(new Set(productos.map(p => p.cat)))];
+      categorias.length = 0;
+      cats.forEach(c => categorias.push(c));
+      renderFiltros();
+      renderProductos();
+      renderDestacados();
+    }
 
     function renderFiltros() {
       const cont = porId('filtros');
@@ -455,11 +445,17 @@
       toast('Promo agregada 🎉');
       confettiBurst();
     }
-    function comprarDirecto(id) {
+    async function comprarDirecto(id) {
       const p = productos.find(x => x.id === id);
       if (!p) return;
+      try {
+        const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id, qty: 1 }] }) });
+        const data = await r.json();
+        if (!r.ok) { toast(data.error || 'Sin stock'); return; }
+      } catch (e) { /* sigue */ }
       const msg = `¡Hola! Quiero comprar: ${p.nombre} (${MONEDA}${p.precio.toLocaleString('es-AR')}). ¿Tienen stock?`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+      await cargarProductos();
     }
     function cambiarCantidad(key, delta) {
       if (!carrito[key]) return;
@@ -518,11 +514,19 @@
         cont.appendChild(item);
       });
     }
-    function enviarPedido() {
+    async function enviarPedido() {
       const keys = Object.keys(carrito);
       if (!keys.length) { toast('El carrito está vacío'); return; }
       const nombre = porId('clienteNombre').value.trim();
       const nota = porId('clienteNota').value.trim();
+      const items = keys.filter(k => !k.startsWith('promo:')).map(k => ({ id: k, qty: carrito[k] }));
+      if (items.length) {
+        try {
+          const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre, nota, items }) });
+          const data = await r.json();
+          if (!r.ok) { toast(data.error || 'Sin stock'); return; }
+        } catch (e) { /* sigue */ }
+      }
       let msg = '¡Hola! Quiero hacer un pedido en Golosinas Express 🍬\n\n';
       if (nombre) msg += `Nombre: ${nombre}\n`;
       msg += 'Pedido:\n';
@@ -535,6 +539,8 @@
       if (nota) msg += `Nota: ${nota}\n`;
       msg += '\n¿Tienen stock? Coordinamos retiro. ¡Gracias!';
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+      vaciar();
+      await cargarProductos();
     }
 
     function abrirCarrito() { porId('cartOverlay').classList.add('open'); porId('cartDrawer').classList.add('open'); }
@@ -587,10 +593,8 @@
 
     porId('anio').textContent = new Date().getFullYear();
 
-    renderFiltros();
-    renderProductos();
-    renderDestacados();
     renderPromos();
+    await cargarProductos();
     actualizarCarrito();
   </script>
 </body>

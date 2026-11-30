@@ -1,7 +1,7 @@
 services:
   - type: web
     name: demo-golosina
-    env: static
-    buildCommand: ""
-    staticPublishPath: .
+    env: node
+    buildCommand: "npm install"
+    startCommand: "npm start"
     autoDeploy: true
