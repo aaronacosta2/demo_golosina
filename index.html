@@ -326,28 +326,28 @@
     const MONEDA = "$";
 
     const productos = [
-      { id: 'car-1', nombre: 'Caramelos Surtidos', cat: 'Caramelos', precio: 800, emoji: '🍬', desc: 'Bolsa 100g surtidos.', stock: true },
-      { id: 'car-2', nombre: 'Caramelos Masticables', cat: 'Caramelos', precio: 950, emoji: '🍭', desc: 'Frutales, bolsa 150g.', stock: true },
-      { id: 'car-3', nombre: 'Chupetines', cat: 'Caramelos', precio: 300, emoji: '🍭', desc: 'Unidad, varios sabores.', stock: true },
-      { id: 'car-4', nombre: 'Gomitas Ositos', cat: 'Caramelos', precio: 1200, emoji: '🐻', desc: 'Bolsa 200g.', stock: false },
-      { id: 'car-5', nombre: 'Caramelos de Menta', cat: 'Caramelos', precio: 700, emoji: '🌿', desc: 'Bolsa 100g.', stock: true },
-      { id: 'cho-1', nombre: 'Chocolate con Leche', cat: 'Chocolates', precio: 1500, emoji: '🍫', desc: 'Tableta 100g.', stock: true },
-      { id: 'cho-2', nombre: 'Chocolate Amargo 70%', cat: 'Chocolates', precio: 1800, emoji: '🍫', desc: 'Tableta 100g.', stock: true },
-      { id: 'cho-3', nombre: 'Bombones Surtidos', cat: 'Chocolates', precio: 2200, emoji: '🍫', desc: 'Caja 12 unidades.', stock: false },
-      { id: 'cho-4', nombre: 'Alfajor de Chocolate', cat: 'Chocolates', precio: 900, emoji: '🍫', desc: 'Unidad.', stock: true },
-      { id: 'cho-5', nombre: 'Chocolate Blanco', cat: 'Chocolates', precio: 1600, emoji: '🍫', desc: 'Tableta 100g.', stock: true },
-      { id: 'gal-1', nombre: 'Galletitas de Chocolate', cat: 'Galletitas', precio: 1100, emoji: '🍪', desc: 'Pack x6.', stock: true },
-      { id: 'gal-2', nombre: 'Oreos', cat: 'Galletitas', precio: 1300, emoji: '🍪', desc: 'Pack familiar.', stock: true },
-      { id: 'gal-3', nombre: 'Galletitas de Vainilla', cat: 'Galletitas', precio: 1000, emoji: '🍪', desc: 'Pack x10.', stock: false },
-      { id: 'gal-4', nombre: 'Cookies con Chips', cat: 'Galletitas', precio: 1400, emoji: '🍪', desc: 'Pack x4.', stock: true },
-      { id: 'beb-1', nombre: 'Gaseosa Cola 500ml', cat: 'Bebidas', precio: 1200, emoji: '🥤', desc: 'Botella personal.', stock: true },
-      { id: 'beb-2', nombre: 'Jugo de Naranja', cat: 'Bebidas', precio: 900, emoji: '🧃', desc: 'Caja 200ml.', stock: true },
-      { id: 'beb-3', nombre: 'Agua Mineral 500ml', cat: 'Bebidas', precio: 700, emoji: '💧', desc: 'Botella.', stock: true },
-      { id: 'beb-4', nombre: 'Energizante', cat: 'Bebidas', precio: 1600, emoji: '⚡', desc: 'Lata 250ml.', stock: false },
-      { id: 'sna-1', nombre: 'Papas Fritas', cat: 'Snacks', precio: 1300, emoji: '🍟', desc: 'Bolsa 100g.', stock: true },
-      { id: 'sna-2', nombre: 'Maní Salado', cat: 'Snacks', precio: 900, emoji: '🥜', desc: 'Bolsa 150g.', stock: true },
-      { id: 'sna-3', nombre: 'Palitos Salados', cat: 'Snacks', precio: 850, emoji: '🥨', desc: 'Bolsa 120g.', stock: true },
-      { id: 'sna-4', nombre: 'Popcorn Dulce', cat: 'Snacks', precio: 1100, emoji: '🍿', desc: 'Bolsa 80g.', stock: true },
+      { id: 'car-1', nombre: 'Caramelos Surtidos', cat: 'Caramelos', precio: 800, emoji: '🍬', desc: 'Bolsa 100g surtidos.', stock: 20 },
+      { id: 'car-2', nombre: 'Caramelos Masticables', cat: 'Caramelos', precio: 950, emoji: '🍭', desc: 'Frutales, bolsa 150g.', stock: 20 },
+      { id: 'car-3', nombre: 'Chupetines', cat: 'Caramelos', precio: 300, emoji: '🍭', desc: 'Unidad, varios sabores.', stock: 20 },
+      { id: 'car-4', nombre: 'Gomitas Ositos', cat: 'Caramelos', precio: 1200, emoji: '🐻', desc: 'Bolsa 200g.', stock: 0 },
+      { id: 'car-5', nombre: 'Caramelos de Menta', cat: 'Caramelos', precio: 700, emoji: '🌿', desc: 'Bolsa 100g.', stock: 20 },
+      { id: 'cho-1', nombre: 'Chocolate con Leche', cat: 'Chocolates', precio: 1500, emoji: '🍫', desc: 'Tableta 100g.', stock: 20 },
+      { id: 'cho-2', nombre: 'Chocolate Amargo 70%', cat: 'Chocolates', precio: 1800, emoji: '🍫', desc: 'Tableta 100g.', stock: 20 },
+      { id: 'cho-3', nombre: 'Bombones Surtidos', cat: 'Chocolates', precio: 2200, emoji: '🍫', desc: 'Caja 12 unidades.', stock: 0 },
+      { id: 'cho-4', nombre: 'Alfajor de Chocolate', cat: 'Chocolates', precio: 900, emoji: '🍫', desc: 'Unidad.', stock: 20 },
+      { id: 'cho-5', nombre: 'Chocolate Blanco', cat: 'Chocolates', precio: 1600, emoji: '🍫', desc: 'Tableta 100g.', stock: 20 },
+      { id: 'gal-1', nombre: 'Galletitas de Chocolate', cat: 'Galletitas', precio: 1100, emoji: '🍪', desc: 'Pack x6.', stock: 20 },
+      { id: 'gal-2', nombre: 'Oreos', cat: 'Galletitas', precio: 1300, emoji: '🍪', desc: 'Pack familiar.', stock: 20 },
+      { id: 'gal-3', nombre: 'Galletitas de Vainilla', cat: 'Galletitas', precio: 1000, emoji: '🍪', desc: 'Pack x10.', stock: 0 },
+      { id: 'gal-4', nombre: 'Cookies con Chips', cat: 'Galletitas', precio: 1400, emoji: '🍪', desc: 'Pack x4.', stock: 20 },
+      { id: 'beb-1', nombre: 'Gaseosa Cola 500ml', cat: 'Bebidas', precio: 1200, emoji: '🥤', desc: 'Botella personal.', stock: 20 },
+      { id: 'beb-2', nombre: 'Jugo de Naranja', cat: 'Bebidas', precio: 900, emoji: '🧃', desc: 'Caja 200ml.', stock: 20 },
+      { id: 'beb-3', nombre: 'Agua Mineral 500ml', cat: 'Bebidas', precio: 700, emoji: '💧', desc: 'Botella.', stock: 20 },
+      { id: 'beb-4', nombre: 'Energizante', cat: 'Bebidas', precio: 1600, emoji: '⚡', desc: 'Lata 250ml.', stock: 0 },
+      { id: 'sna-1', nombre: 'Papas Fritas', cat: 'Snacks', precio: 1300, emoji: '🍟', desc: 'Bolsa 100g.', stock: 20 },
+      { id: 'sna-2', nombre: 'Maní Salado', cat: 'Snacks', precio: 900, emoji: '🥜', desc: 'Bolsa 150g.', stock: 20 },
+      { id: 'sna-3', nombre: 'Palitos Salados', cat: 'Snacks', precio: 850, emoji: '🥨', desc: 'Bolsa 120g.', stock: 20 },
+      { id: 'sna-4', nombre: 'Popcorn Dulce', cat: 'Snacks', precio: 1100, emoji: '🍿', desc: 'Bolsa 80g.', stock: 20 },
     ];
 
     const destacados = ['car-1', 'cho-1', 'gal-2', 'beb-1'];
@@ -386,8 +386,9 @@
     function cardProducto(p, compact) {
       const card = document.createElement('article');
       card.className = 'producto';
-      const stockHtml = p.stock
-        ? '<span class="stock stock-ok">● Stock disponible</span>'
+      const hasStock = (p.stock || 0) > 0;
+      const stockHtml = hasStock
+        ? `<span class="stock stock-ok">● Stock: ${p.stock}</span>`
         : '<span class="stock stock-no">● Sin stock</span>';
       card.innerHTML = `
         <span class="badge-cat">${p.cat}</span>
@@ -397,14 +398,14 @@
         <div class="precio">${MONEDA}${p.precio.toLocaleString('es-AR')}</div>
         ${stockHtml}
         <div class="acciones">
-          <button class="add" data-id="${p.id}" ${p.stock ? '' : 'disabled'} aria-label="Agregar ${p.nombre}">+ Agregar</button>
+          <button class="add" data-id="${p.id}" ${hasStock ? '' : 'disabled'} aria-label="Agregar ${p.nombre}">+ Agregar</button>
           <button class="btn btn-comprar" data-comprar="${p.id}" ${p.stock ? '' : 'disabled'}>Comprar</button>
         </div>
       `;
       const addBtn = card.querySelector('.add');
-      if (addBtn && p.stock) addBtn.addEventListener('click', () => agregar(p.id));
+      if (addBtn && hasStock) addBtn.addEventListener('click', () => agregar(p.id));
       const compBtn = card.querySelector('[data-comprar]');
-      if (compBtn && p.stock) compBtn.addEventListener('click', () => comprarDirecto(p.id));
+      if (compBtn && hasStock) compBtn.addEventListener('click', () => comprarDirecto(p.id));
       return card;
     }
 
