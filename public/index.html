@@ -594,8 +594,7 @@
     porId('anio').textContent = new Date().getFullYear();
 
     renderPromos();
-    await cargarProductos();
-    actualizarCarrito();
+    cargarProductos().then(function(){ actualizarCarrito(); });
   </script>
 </body>
 </html>
