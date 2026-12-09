@@ -107,7 +107,16 @@
     .badge-cat { position: absolute; top: 12px; right: 12px; font-size: .7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--suave); border: 1px solid var(--borde); }
 
     /* DESTACADOS */
-    .destacados { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .destacados { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+    .destacados .producto { padding: 12px; gap: 6px; }
+    .destacados .producto img { aspect-ratio: 1; max-height: 140px; }
+    .destacados .producto .emoji { font-size: 2.4rem; }
+    .destacados .producto h3 { font-size: 1rem; }
+    .destacados .producto .desc { display: none; }
+    .destacados .producto .precio { font-size: 1.2rem; }
+    .destacados .producto .acciones { flex-direction: column; }
+    .destacados .producto .acciones .btn,
+    .destacados .producto .acciones .add { width: 100%; padding: 7px 10px; font-size: .8rem; }
 
     /* PROMOS */
     .promos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
