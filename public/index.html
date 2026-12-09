@@ -319,8 +319,18 @@
       <div class="cart-form">
         <input id="clienteNombre" type="text" placeholder="Tu nombre (opcional)" autocomplete="name">
         <textarea id="clienteNota" rows="2" placeholder="Nota (ej: sin azúcar, para regalo...)"></textarea>
+        <div>
+          <p style="font-size:.85rem;font-weight:800;color:var(--texto);margin:6px 0 6px;">Método de pago</p>
+          <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;margin-bottom:4px;"><input type="radio" name="pago" value="transferencia" checked> Transferencia</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;"><input type="radio" name="pago" value="efectivo"> Efectivo</label>
+        </div>
+        <div id="pagoTransferencia" style="background:#fff;border:1px dashed var(--rosa);border-radius:12px;padding:10px;font-size:.85rem;color:var(--suave);">
+          <p style="margin:2px 0;"><strong>Alias:</strong> golosinas.express</p>
+          <p style="margin:2px 0;"><strong>CBU:</strong> 0000000000000000000000</p>
+          <p style="margin:2px 0;"><strong>Titular:</strong> Golosinas Express</p>
+          <p style="margin:6px 0 0;color:var(--rosa);font-weight:700;">Enviá el comprobante por WhatsApp.</p>
+        </div>
       </div>
-      <p style="font-size:.8rem;color:var(--suave);margin:0 0 8px;">Pagá por transferencia y enviá el comprobante por WhatsApp.</p>
       <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
       <button class="btn btn-whatsapp" id="btnEnviar">📲 Enviar pedido por WhatsApp</button>
       <button class="btn btn-vaciar" id="btnVaciar">Vaciar carrito</button>
@@ -462,7 +472,7 @@
         const data = await r.json();
         if (!r.ok) { toast(data.error || 'Sin stock'); return; }
       } catch (e) { /* sigue */ }
-      const msg = `¡Hola! Quiero comprar: ${p.nombre} (${MONEDA}${p.precio.toLocaleString('es-AR')}). ¿Tienen stock?`;
+      const msg = `¡Hola! Quiero comprar: ${p.nombre} (${MONEDA}${p.precio.toLocaleString('es-AR')}).`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
       await cargarProductos();
     }
@@ -536,6 +546,7 @@
           if (!r.ok) { toast(data.error || 'Sin stock'); return; }
         } catch (e) { /* sigue */ }
       }
+      const metodo = (document.querySelector('input[name="pago"]:checked') || {}).value || 'transferencia';
       let msg = '¡Hola! Quiero hacer un pedido en Golosinas Express 🍬\n\n';
       if (nombre) msg += `Nombre: ${nombre}\n`;
       msg += 'Pedido:\n';
@@ -545,8 +556,14 @@
         msg += `• ${qty}x ${nombreItem(key)} — ${MONEDA}${(precio * qty).toLocaleString('es-AR')}\n`;
       });
       msg += `\nTotal: ${MONEDA}${totalCarrito().toLocaleString('es-AR')}\n`;
+      msg += `Método de pago: ${metodo === 'transferencia' ? 'Transferencia' : 'Efectivo'}\n`;
       if (nota) msg += `Nota: ${nota}\n`;
-      msg += '\n¿Tienen stock? Coordinamos retiro. ¡Gracias!';
+      if (metodo === 'transferencia') {
+        msg += '\nTe envío el comprobante de la transferencia por este medio.';
+      } else {
+        msg += '\nPago en efectivo al retirar.';
+      }
+      msg += '\n¡Gracias!';
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
       vaciar();
       await cargarProductos();
@@ -592,6 +609,12 @@
     porId('cartOverlay').addEventListener('click', cerrarCarrito);
     porId('btnEnviar').addEventListener('click', enviarPedido);
     porId('btnVaciar').addEventListener('click', vaciar);
+    document.querySelectorAll('input[name="pago"]').forEach(r => {
+      r.addEventListener('change', () => {
+        const val = document.querySelector('input[name="pago"]:checked').value;
+        porId('pagoTransferencia').style.display = val === 'transferencia' ? 'block' : 'none';
+      });
+    });
 
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
     const wa = porId('waLink');
