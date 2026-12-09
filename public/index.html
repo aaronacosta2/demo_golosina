@@ -11,13 +11,13 @@
 
   <style>
     :root {
-      --rosa: #ff6fb5;
+      --rosa: #a9195b;
       --rosa-claro: #ffc1dd;
       --amarillo: #ffd43b;
       --celeste: #4dd4ff;
       --verde: #51e0a0;
       --violeta: #b388ff;
-      --fondo: #fff5fa;
+      --fondo: #fff9fb;
       --panel: #ffffff;
       --texto: #2a1a33;
       --suave: #6b5a7a;
@@ -27,7 +27,7 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--texto); background: radial-gradient(circle at 10% 0%, #ffe3f0 0%, transparent 40%), radial-gradient(circle at 90% 10%, #e3f7ff 0%, transparent 40%), var(--fondo); font: 1rem/1.5 "Nunito", system-ui, sans-serif; }
+    body { margin: 0; color: var(--texto); background: var(--fondo); font: 1rem/1.5 "Nunito", system-ui, sans-serif; }
     h1, h2, h3 { font-family: "Fredoka", "Nunito", system-ui, sans-serif; line-height: 1.1; margin: 0; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; cursor: pointer; }
@@ -39,7 +39,7 @@
     .nav-links a { padding: 6px 0; color: var(--suave); }
     .nav-links a:hover { color: var(--rosa); }
     .cart-btn { position: relative; border: 0; border-radius: 999px; padding: 8px 16px; background: var(--rosa); color: #fff; font-weight: 800; box-shadow: var(--sombra); }
-    .cart-btn:hover { background: #ff4fa0; }
+    .cart-btn:hover { background: #861647; }
     .cart-badge { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--amarillo); color: #5a4300; font-size: .75rem; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; }
 
     section { max-width: 1180px; margin: auto; padding: 48px 20px; scroll-margin-top: 90px; }
@@ -49,38 +49,20 @@
     .hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); color: var(--texto); }
     .hero h1 span { color: var(--rosa); }
     .hero p { color: var(--suave); font-size: 1.15rem; max-width: 42ch; }
-    .hero-card { background: linear-gradient(135deg, #ffe0ef, #fff3c4, #e0f7ff); border-radius: 32px; padding: 32px; text-align: center; box-shadow: var(--sombra); position: relative; overflow: hidden; }
-    .hero-card .big { font-size: 6rem; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.12)); }
-    .hero-card .tag { display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--rosa); font-weight: 800; font-size: .9rem; }
     .hero-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
     .btn { min-height: 46px; padding: 10px 22px; border: 0; border-radius: 999px; font-weight: 800; transition: transform .15s, box-shadow .15s; }
     .btn:hover { transform: translateY(-2px); }
     .btn-principal { background: var(--rosa); color: #fff; box-shadow: var(--sombra); }
-    .btn-principal:hover { background: #ff4fa0; }
+    .btn-principal:hover { background: #861647; }
     .btn-secundario { background: #fff; color: var(--rosa); border: 2px solid var(--rosa); }
-    .btn-whatsapp { background: #25D366; color: #fff; }
-    .btn-whatsapp:hover { background: #1ebe5a; }
-    .btn-comprar { background: #25D366; color: #fff; padding: 8px 14px; font-size: .9rem; }
-    .btn-comprar:disabled { opacity: .5; cursor: not-allowed; }
-
-    /* BANNERS */
-    .banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
-    .banner { border-radius: 20px; padding: 24px; color: #fff; font-weight: 800; min-height: 120px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 1.1rem; box-shadow: var(--sombra); }
-    .banner-1 { background: linear-gradient(135deg, #ff6fb5, #ff9a5a); }
-    .banner-2 { background: linear-gradient(135deg, #4dd4ff, #b388ff); }
-    .banner-3 { background: linear-gradient(135deg, #51e0a0, #ffd43b); color: #2a3a2a; }
-
+    .btn-whatsapp { background: #146b42; color: #fff; }
+    .btn-whatsapp:hover { background: #105636; }
     /* FEATURES */
     .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .feature { background: #fff; border: 2px solid var(--borde); border-radius: 20px; padding: 20px; text-align: center; }
     .feature .icon { font-size: 2.4rem; }
     .feature h3 { color: var(--rosa); margin: 8px 0 4px; font-size: 1.1rem; }
     .feature p { color: var(--suave); font-size: .9rem; margin: 0; }
-
-    /* SHARE */
-    .share { background: linear-gradient(135deg, #ffe0ef, #e0f7ff); border-radius: 20px; padding: 24px; text-align: center; }
-    .share h3 { color: var(--rosa); margin-bottom: 8px; }
-    .share p { color: var(--suave); margin: 0 0 14px; }
 
     /* FILTROS */
     .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 24px; }
@@ -115,7 +97,6 @@
     .destacados .producto .desc { display: none; }
     .destacados .producto .precio { font-size: 1.2rem; }
     .destacados .producto .acciones { flex-direction: column; }
-    .destacados .producto .acciones .btn,
     .destacados .producto .acciones .add { width: 100%; padding: 7px 10px; font-size: .8rem; }
 
     /* PROMOS */
@@ -171,10 +152,66 @@
     .confetti span { position: absolute; top: -20px; font-size: 1.4rem; animation: fall 2.6s linear forwards; }
     @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
 
-    @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-card .big { font-size: 4.5rem; }
+    .hero { padding-block: 32px 20px; }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); }
+    .hero .hero-nota { margin: 12px 0 0; font-size: .92rem; }
+    .hero-fotos {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      aspect-ratio: 16 / 10;
+      gap: 6px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #f6e1eb;
     }
+    .hero-fotos img { width: 100%; height: 100%; object-fit: cover; color: transparent; }
+    .hero-fotos img:first-child { grid-row: span 2; }
+    .promo-portada { padding-block: 0 8px; }
+    .promo-portada a {
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: linear-gradient(100deg, #ffe0ef, #fff0cc);
+      color: #74173f;
+      font-weight: 800;
+    }
+    #catalogo { padding-top: 24px; }
+    .filtro { min-height: 44px; }
+    .producto .acciones { margin-top: auto; }
+    .producto .add { width: 100%; min-height: 44px; background: var(--rosa); color: #fff; }
+    .producto .add:hover:not(:disabled) { background: #861647; }
+    .producto .add:disabled { background: #f3e9ee; color: #6b5a7a; }
+    .producto .emoji { display: grid; aspect-ratio: 1; place-items: center; background: #fff3f8; border-radius: 14px; }
+    .stock-ok { color: #146b42; }
+    .toast { pointer-events: none; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      section { padding: 32px 16px; scroll-margin-top: 76px; }
+      nav { flex-wrap: nowrap; gap: 8px; padding: 10px 16px; }
+      .logo { font-size: clamp(1rem, 4.5vw, 1.35rem); }
+      .cart-btn { min-height: 44px; padding-inline: 10px; white-space: nowrap; }
+      .hero { grid-template-columns: 1fr; gap: 14px; padding-top: 20px; }
+      .hero p { margin-block: 8px; font-size: 1rem; }
+      .hero-acciones { gap: 8px; margin-top: 12px; }
+      .hero-acciones .btn { padding-inline: 14px; }
+      .hero-fotos { aspect-ratio: 2.4; max-height: 190px; border-radius: 16px; }
+      .productos-grid, .destacados { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .producto, .destacados .producto { padding: 9px; border-radius: 14px; overflow-wrap: anywhere; }
+      .producto h3 { font-size: 1rem; }
+      .producto .precio { font-size: 1.25rem; }
+      .badge-cat { display: none; }
+      .filtros { flex-wrap: nowrap; overflow-x: auto; padding: 5px; margin-inline: -5px; }
+      .filtro { flex: 0 0 auto; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
@@ -184,8 +221,8 @@
   <nav aria-label="Navegación principal">
     <a class="logo" href="#inicio">🍬 Golosinas Express</a>
     <div class="nav-links">
-      <a href="#destacados">Destacados</a>
       <a href="#catalogo">Catálogo</a>
+      <a href="#destacados">Destacados</a>
       <a href="#promos">Promos</a>
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#contacto">Contacto</a>
@@ -198,34 +235,42 @@
   <main>
     <section class="hero" id="inicio">
       <div>
-        <p class="eyebrow" style="color:var(--rosa);text-transform:uppercase;font-weight:800;letter-spacing:.15em;font-size:.85rem;">Catálogo online</p>
-        <h1>¡Tus golosinas <span>favoritas</span> en un click! 🍭</h1>
-        <p>Elegí lo que querés, armá tu pedido y envialo por WhatsApp. Nosotros confirmamos stock y coordinamos el retiro en el local.</p>
+        <h1>Golosinas para <span>todos los gustos</span></h1>
+        <p>Encontrá chocolates, caramelos, gomitas y más.</p>
         <div class="hero-acciones">
           <a class="btn btn-principal" href="#catalogo">Ver catálogo ↓</a>
           <a class="btn btn-secundario" href="#promos">Ver promos ✨</a>
         </div>
+        <p class="hero-nota">Pedidos por WhatsApp · Retiro en el local</p>
       </div>
-      <div class="hero-card">
-        <div class="big">🍬🍫🍭</div>
-        <div class="tag">Pedidos por WhatsApp · Retiro en local</div>
-      </div>
-    </section>
-
-    <section>
-      <div class="banners">
-        <div class="banner banner-1">🔥 Promos de la semana</div>
-        <div class="banner banner-2">📲 Pedí por WhatsApp</div>
-        <div class="banner banner-3">🎁 Combos con descuento</div>
+      <div class="hero-fotos" id="heroFotos" aria-hidden="true">
+        <img src="/productos/cho-1.jpg" alt="" fetchpriority="high">
+        <img src="/productos/car-1.jpg" alt="">
+        <img src="/productos/gal-2.jpg" alt="">
       </div>
     </section>
 
-    <section>
-      <div class="share">
-        <h3>Compartí nuestra tienda</h3>
-        <p>¿Conocés a alguien que pueda necesitar nuestros productos? ¡Compartile la tienda!</p>
-        <button class="btn btn-principal" id="btnCompartir">Compartir tienda 🔗</button>
-      </div>
+    <section class="promo-portada" aria-label="Combo destacado">
+      <a href="#promos" id="promoPortada"></a>
+    </section>
+
+    <section id="catalogo">
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">Catálogo</h2>
+      <div class="filtros" id="filtros" role="group" aria-label="Categorías"></div>
+      <p id="estadoCatalogo" role="status">Cargando productos…</p>
+      <div class="productos-grid" id="productos"></div>
+    </section>
+
+    <section id="destacados">
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">⭐ Productos destacados</h2>
+      <p style="color:var(--suave);margin:0 0 18px;">Los más elegidos por nuestros clientes.</p>
+      <div class="destacados" id="destacadosGrid"></div>
+    </section>
+
+    <section id="promos">
+      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">Promos del día 🔥</h2>
+      <p style="color:var(--suave);margin:0 0 18px;">Combos armados con descuento. Agregalos con un click.</p>
+      <div class="promos-grid" id="promosGrid"></div>
     </section>
 
     <section>
@@ -236,25 +281,6 @@
         <div class="feature"><div class="icon">🚚</div><h3>Consultá envíos</h3><p>Coordinamos entrega según tu zona.</p></div>
         <div class="feature"><div class="icon">💳</div><h3>Varias formas de pago</h3><p>Transferencia, efectivo y Mercado Pago.</p></div>
       </div>
-    </section>
-
-    <section id="destacados">
-      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">⭐ Productos destacados</h2>
-      <p style="color:var(--suave);margin:0 0 18px;">Los más elegidos por nuestros clientes.</p>
-      <div class="destacados" id="destacadosGrid"></div>
-    </section>
-
-    <section id="catalogo">
-      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">Catálogo 🛍️</h2>
-      <p style="color:var(--suave);margin:0 0 18px;">Tocá "Comprar" para pedir por WhatsApp o "+" para agregar al carrito. Filtrá por categoría.</p>
-      <div class="filtros" id="filtros"></div>
-      <div class="productos-grid" id="productos"></div>
-    </section>
-
-    <section id="promos">
-      <h2 style="font-size:clamp(2rem,5vw,3rem);color:var(--rosa);margin-bottom:6px;">Promos del día 🔥</h2>
-      <p style="color:var(--suave);margin:0 0 18px;">Combos armados con descuento. Agregalos con un click.</p>
-      <div class="promos-grid" id="promosGrid"></div>
     </section>
 
     <section id="como-pedir">
@@ -301,11 +327,13 @@
   </main>
 
   <footer>
-    © <span id="anio"></span> Golosinas Express · Desarrollado por <a href="https://catalogo-acosta-web.onrender.com" target="_blank" rel="noopener">Acosta Web</a>
+    <button class="btn btn-secundario" id="btnCompartir">Compartir catálogo</button>
+    <p>
+    © <span id="anio"></span> Golosinas Express · Desarrollado por <a href="https://catalogo-acosta-web.onrender.com" target="_blank" rel="noopener">Acosta Web</a></p>
   </footer>
 
   <a id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"
-     style="position:fixed;bottom:20px;right:20px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 8px 20px rgba(37,211,102,.45);text-decoration:none;">📲</a>
+     style="position:fixed;bottom:20px;right:20px;z-index:70;width:60px;height:60px;border-radius:50%;background:#146b42;color:#fff;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 8px 20px rgba(37,211,102,.45);text-decoration:none;">📲</a>
 
   <!-- CARRITO -->
   <div class="cart-overlay" id="cartOverlay"></div>
@@ -345,6 +373,7 @@
     const MONEDA = "$";
 
     let productos = [];
+    let errorCatalogo = false;
 
     const destacados = ['car-1', 'cho-1', 'gal-2', 'beb-1'];
 
@@ -365,14 +394,26 @@
     async function cargarProductos() {
       try {
         const r = await fetch('/api/productos');
-        productos = await r.json();
-      } catch (e) { productos = []; }
+        if (!r.ok) throw new Error('No se pudo cargar el catálogo');
+        const lista = await r.json();
+        if (!Array.isArray(lista)) throw new Error('Catálogo inválido');
+        productos = lista;
+        errorCatalogo = false;
+      } catch {
+        errorCatalogo = true;
+      }
       const cats = ['Todos', ...Array.from(new Set(productos.map(p => p.cat)))];
+      if (!cats.includes(filtroActual)) filtroActual = 'Todos';
       categorias.length = 0;
       cats.forEach(c => categorias.push(c));
       renderFiltros();
       renderProductos();
       renderDestacados();
+      const fotos = porId('heroFotos').querySelectorAll('img');
+      ['cho-1', 'car-1', 'gal-2'].forEach((id, index) => {
+        const producto = productos.find(p => p.id === id);
+        if (producto?.img) fotos[index].src = producto.img;
+      });
     }
 
     function renderFiltros() {
@@ -382,7 +423,16 @@
         const b = document.createElement('button');
         b.className = 'filtro' + (cat === filtroActual ? ' activo' : '');
         b.textContent = cat;
-        b.addEventListener('click', () => { filtroActual = cat; renderFiltros(); renderProductos(); });
+        b.setAttribute('aria-pressed', String(cat === filtroActual));
+        b.addEventListener('click', () => {
+          filtroActual = cat;
+          cont.querySelectorAll('.filtro').forEach(button => {
+            const activo = button === b;
+            button.classList.toggle('activo', activo);
+            button.setAttribute('aria-pressed', String(activo));
+          });
+          renderProductos();
+        });
         cont.appendChild(b);
       });
     }
@@ -392,13 +442,13 @@
       return `<img src="${imgSrc}" alt="${p.nombre}" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=emoji aria-hidden=true>${p.emoji}</div>')">`;
     }
 
-    function cardProducto(p, compact) {
+    function cardProducto(p) {
       const card = document.createElement('article');
       card.className = 'producto';
       const hasStock = (p.stock || 0) > 0;
       const stockHtml = hasStock
         ? `<span class="stock stock-ok">● Stock: ${p.stock}</span>`
-        : '<span class="stock stock-no">● Sin stock</span>';
+        : '';
       card.innerHTML = `
         <span class="badge-cat">${p.cat}</span>
         ${mediaProducto(p)}
@@ -407,14 +457,11 @@
         <div class="precio">${MONEDA}${p.precio.toLocaleString('es-AR')}</div>
         ${stockHtml}
         <div class="acciones">
-          <button class="add" data-id="${p.id}" ${hasStock ? '' : 'disabled'} aria-label="Agregar ${p.nombre}">+ Agregar</button>
-          <button class="btn btn-comprar" data-comprar="${p.id}" ${p.stock ? '' : 'disabled'}>Comprar</button>
+          <button class="add" data-id="${p.id}" ${hasStock ? '' : 'disabled'} aria-label="Agregar ${p.nombre}">${hasStock ? '+ Agregar' : 'Sin stock'}</button>
         </div>
       `;
       const addBtn = card.querySelector('.add');
       if (addBtn && hasStock) addBtn.addEventListener('click', () => agregar(p.id));
-      const compBtn = card.querySelector('[data-comprar]');
-      if (compBtn && hasStock) compBtn.addEventListener('click', () => comprarDirecto(p.id));
       return card;
     }
 
@@ -422,16 +469,24 @@
       const cont = porId('productos');
       cont.innerHTML = '';
       const lista = filtroActual === 'Todos' ? productos : productos.filter(p => p.cat === filtroActual);
+      const estado = porId('estadoCatalogo');
+      estado.hidden = lista.length > 0 && !errorCatalogo;
+      estado.textContent = errorCatalogo
+        ? 'No pudimos cargar el catálogo. Volvé a intentar recargando la página.'
+        : 'No hay productos en esta categoría.';
       lista.forEach(p => cont.appendChild(cardProducto(p)));
     }
 
     function renderDestacados() {
       const cont = porId('destacadosGrid');
       cont.innerHTML = '';
-      destacados.map(id => productos.find(p => p.id === id)).filter(Boolean).forEach(p => cont.appendChild(cardProducto(p, true)));
+      destacados.map(id => productos.find(p => p.id === id)).filter(Boolean).forEach(p => cont.appendChild(cardProducto(p)));
     }
 
     function renderPromos() {
+      const combo = promos[0];
+      porId('promoPortada').textContent =
+        `${combo.titulo} · ${MONEDA}${combo.precio.toLocaleString('es-AR')} →`;
       const cont = porId('promosGrid');
       cont.innerHTML = '';
       promos.forEach(pr => {
@@ -463,18 +518,6 @@
       actualizarCarrito();
       toast('Promo agregada 🎉');
       confettiBurst();
-    }
-    async function comprarDirecto(id) {
-      const p = productos.find(x => x.id === id);
-      if (!p) return;
-      try {
-        const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id, qty: 1 }] }) });
-        const data = await r.json();
-        if (!r.ok) { toast(data.error || 'Sin stock'); return; }
-      } catch (e) { /* sigue */ }
-      const msg = `¡Hola! Quiero comprar: ${p.nombre} (${MONEDA}${p.precio.toLocaleString('es-AR')}).`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-      await cargarProductos();
     }
     function cambiarCantidad(key, delta) {
       if (!carrito[key]) return;
