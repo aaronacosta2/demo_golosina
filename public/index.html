@@ -121,19 +121,25 @@
     .cart-head h2 { color: var(--rosa); }
     .cart-close { border: 0; background: transparent; font-size: 1.6rem; color: var(--suave); }
     .cart-body { flex: 1; overflow: auto; padding: 16px 20px; }
-    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
-    .cart-item .nombre { font-weight: 700; }
+    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--borde); align-items: start; }
+    .cart-item .nombre { font-weight: 700; margin-bottom: 2px; }
     .cart-item .precio { color: var(--rosa); font-weight: 800; }
-    .qty { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
-    .qty button { border: 1px solid var(--borde); background: #fff; border-radius: 8px; width: 28px; height: 28px; padding: 0; font-weight: 800; color: var(--rosa); }
-    .qty span { min-width: 20px; text-align: center; font-weight: 800; }
-    .cart-empty { text-align: center; color: var(--suave); padding: 40px 0; }
-    .cart-foot { padding: 16px 20px; border-top: 2px solid var(--borde); background: #fff9fc; }
-    .cart-total { display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; color: var(--texto); }
+    .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .qty button { border: 1px solid var(--borde); background: #fff; border-radius: 8px; width: 32px; height: 32px; padding: 0; font-weight: 800; color: var(--rosa); font-size: 1rem; }
+    .qty span { min-width: 24px; text-align: center; font-weight: 800; }
+    .cart-empty { text-align: center; color: var(--suave); padding: 48px 0; line-height: 1.8; }
+    .cart-foot { padding: 20px; border-top: 2px solid var(--borde); background: #fff9fc; display: grid; gap: 16px; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.35rem; font-weight: 800; color: var(--texto); padding: 4px 0; }
     .cart-total span:last-child { color: var(--rosa); }
-    .cart-form { display: grid; gap: 8px; margin-bottom: 12px; }
-    .cart-form input, .cart-form textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--borde); border-radius: 12px; font: inherit; color: var(--texto); }
+    .cart-form { display: grid; gap: 14px; }
+    .cart-form input, .cart-form textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--borde); border-radius: 12px; font: inherit; color: var(--texto); }
     .cart-form input:focus, .cart-form textarea:focus { outline: none; border-color: var(--rosa); }
+    .pago-opciones { display: grid; gap: 10px; margin-top: 6px; }
+    .pago-opcion { display: flex; align-items: center; gap: 10px; font-size: .95rem; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; background: #fff; cursor: pointer; }
+    .pago-opcion input { width: 18px; height: 18px; accent-color: var(--rosa); }
+    .pago-transferencia { background: #fff; border: 1px dashed var(--rosa); border-radius: 12px; padding: 14px; font-size: .9rem; color: var(--suave); line-height: 1.7; }
+    .pago-transferencia p { margin: 4px 0; }
+    .cart-actions { display: grid; gap: 10px; }
 
     /* CONTACTO */
     .contacto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
@@ -348,20 +354,24 @@
         <input id="clienteNombre" type="text" placeholder="Tu nombre (opcional)" autocomplete="name">
         <textarea id="clienteNota" rows="2" placeholder="Nota (ej: sin azúcar, para regalo...)"></textarea>
         <div>
-          <p style="font-size:.85rem;font-weight:800;color:var(--texto);margin:6px 0 6px;">Método de pago</p>
-          <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;margin-bottom:4px;"><input type="radio" name="pago" value="transferencia" checked> Transferencia</label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;"><input type="radio" name="pago" value="efectivo"> Efectivo</label>
+          <p style="font-size:.9rem;font-weight:800;color:var(--texto);margin:4px 0 0;">Método de pago</p>
+          <div class="pago-opciones">
+            <label class="pago-opcion"><input type="radio" name="pago" value="transferencia" checked> Transferencia</label>
+            <label class="pago-opcion"><input type="radio" name="pago" value="efectivo"> Efectivo</label>
+          </div>
         </div>
-        <div id="pagoTransferencia" style="background:#fff;border:1px dashed var(--rosa);border-radius:12px;padding:10px;font-size:.85rem;color:var(--suave);">
-          <p style="margin:2px 0;"><strong>Alias:</strong> golosinas.express</p>
-          <p style="margin:2px 0;"><strong>CBU:</strong> 0000000000000000000000</p>
-          <p style="margin:2px 0;"><strong>Titular:</strong> Golosinas Express</p>
-          <p style="margin:6px 0 0;color:var(--rosa);font-weight:700;">Enviá el comprobante por WhatsApp.</p>
+        <div id="pagoTransferencia" class="pago-transferencia">
+          <p><strong>Alias:</strong> golosinas.express</p>
+          <p><strong>CBU:</strong> 0000000000000000000000</p>
+          <p><strong>Titular:</strong> Golosinas Express</p>
+          <p style="margin-top:8px;color:var(--rosa);font-weight:700;">Enviá el comprobante por WhatsApp.</p>
         </div>
       </div>
       <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
-      <button class="btn btn-whatsapp" id="btnEnviar">📲 Enviar pedido por WhatsApp</button>
-      <button class="btn btn-vaciar" id="btnVaciar">Vaciar carrito</button>
+      <div class="cart-actions">
+        <button class="btn btn-whatsapp" id="btnEnviar">📲 Enviar pedido por WhatsApp</button>
+        <button class="btn btn-vaciar" id="btnVaciar">Vaciar carrito</button>
+      </div>
     </div>
   </aside>
 
