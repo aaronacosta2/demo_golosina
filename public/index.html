@@ -120,15 +120,19 @@
     .cart-head { padding: 18px 20px; border-bottom: 2px solid var(--borde); display: flex; justify-content: space-between; align-items: center; }
     .cart-head h2 { color: var(--rosa); }
     .cart-close { border: 0; background: transparent; font-size: 1.6rem; color: var(--suave); }
-    .cart-body { flex: 1; overflow: auto; padding: 16px 20px; }
-    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--borde); align-items: start; }
+    .cart-body { flex: 1 1 auto; overflow: auto; padding: 16px 20px; min-height: 22vh; }
+    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--borde); align-items: start; }
     .cart-item .nombre { font-weight: 700; margin-bottom: 2px; }
     .cart-item .precio { color: var(--rosa); font-weight: 800; }
-    .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
     .qty button { border: 1px solid var(--borde); background: #fff; border-radius: 8px; width: 32px; height: 32px; padding: 0; font-weight: 800; color: var(--rosa); font-size: 1rem; }
     .qty span { min-width: 24px; text-align: center; font-weight: 800; }
-    .cart-empty { text-align: center; color: var(--suave); padding: 48px 0; line-height: 1.8; }
-    .cart-foot { padding: 20px; border-top: 2px solid var(--borde); background: #fff9fc; display: grid; gap: 16px; }
+    .cart-empty { text-align: center; color: var(--suave); padding: 32px 0; line-height: 1.8; }
+    .cart-foot { padding: 14px 20px; border-top: 2px solid var(--borde); background: #fff9fc; display: grid; gap: 10px; max-height: 55vh; overflow-y: auto; }
+    .cart-datos summary { cursor: pointer; font-weight: 800; color: var(--rosa); padding: 6px 0; list-style: none; user-select: none; }
+    .cart-datos summary::-webkit-details-marker { display: none; }
+    .cart-datos[open] summary { margin-bottom: 10px; }
+    .cart-datos .cart-form { margin-top: 4px; }
     .cart-total { display: flex; justify-content: space-between; font-size: 1.35rem; font-weight: 800; color: var(--texto); padding: 4px 0; }
     .cart-total span:last-child { color: var(--rosa); }
     .cart-form { display: grid; gap: 14px; }
@@ -350,6 +354,7 @@
     </div>
     <div class="cart-body" id="cartBody"></div>
     <div class="cart-foot">
+      <details class="cart-datos"><summary>Datos y método de pago ▾</summary>
       <div class="cart-form">
         <input id="clienteNombre" type="text" placeholder="Tu nombre (opcional)" autocomplete="name">
         <textarea id="clienteNota" rows="2" placeholder="Nota (ej: sin azúcar, para regalo...)"></textarea>
@@ -367,6 +372,7 @@
           <p style="margin-top:8px;color:var(--rosa);font-weight:700;">Enviá el comprobante por WhatsApp.</p>
         </div>
       </div>
+      </details>
       <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
       <div class="cart-actions">
         <button class="btn btn-whatsapp" id="btnEnviar">📲 Enviar pedido por WhatsApp</button>
