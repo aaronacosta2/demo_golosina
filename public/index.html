@@ -199,20 +199,31 @@
     .stock-ok { color: #146b42; }
     .toast { pointer-events: none; }
 
-    @media (max-width: 860px) {
-      .nav-links { display: none; }
+    /* Tablet */
+    @media (max-width: 1024px) {
+      section { padding: 40px 24px; }
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }
+      .hero p { max-width: none; font-size: 1.1rem; }
+      .hero-fotos { aspect-ratio: 16 / 7; max-height: 320px; border-radius: 20px; }
+      .productos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .destacados { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .promos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contacto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cart-drawer { width: min(460px, 94vw); }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
       section { padding: 32px 16px; scroll-margin-top: 76px; }
       nav { flex-wrap: nowrap; gap: 8px; padding: 10px 16px; }
-      .logo { font-size: clamp(1rem, 4.5vw, 1.35rem); }
+      .logo img { height: 56px !important; }
       .cart-btn { min-height: 44px; padding-inline: 10px; white-space: nowrap; }
-      .hero { grid-template-columns: 1fr; gap: 14px; padding-top: 20px; }
+      .hero { gap: 14px; }
       .hero p { margin-block: 8px; font-size: 1rem; }
       .hero-acciones { gap: 8px; margin-top: 12px; }
       .hero-acciones .btn { padding-inline: 14px; }
-      .hero-fotos { aspect-ratio: 2.4; max-height: 190px; border-radius: 16px; }
+      .hero-fotos { aspect-ratio: 2.4; max-height: 200px; border-radius: 16px; }
       .productos-grid, .destacados { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .producto, .destacados .producto { padding: 9px; border-radius: 14px; overflow-wrap: anywhere; }
       .producto h3 { font-size: 1rem; }
@@ -220,6 +231,8 @@
       .badge-cat { display: none; }
       .filtros { flex-wrap: nowrap; overflow-x: auto; padding: 5px; margin-inline: -5px; }
       .filtro { flex: 0 0 auto; }
+      .promos-grid { grid-template-columns: 1fr; }
+      .features, .contacto-grid { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -254,9 +267,9 @@
         <p class="hero-nota">Pedidos por WhatsApp · Retiro en el local</p>
       </div>
       <div class="hero-fotos" id="heroFotos" aria-hidden="true">
-        <img src="/productos/cho-1.jpg" alt="" fetchpriority="high">
-        <img src="/productos/car-1.jpg" alt="">
-        <img src="/productos/gal-2.jpg" alt="">
+        <img src="productos/cho-1.jpg" alt="" fetchpriority="high" onerror="this.style.display='none'">
+        <img src="productos/car-1.jpg" alt="" onerror="this.style.display='none'">
+        <img src="productos/cho-2.jpg" alt="" onerror="this.style.display='none'">
       </div>
     </section>
 
